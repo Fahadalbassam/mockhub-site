@@ -1,0 +1,62 @@
+/* Seerah hero card: the real card (white face, the green panel fading into it) in both themes. Only transform animates. */
+.hero-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  perspective: 1100px;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.hero-card-body {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: hero-card-sway 9s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-card[data-hover="true"] .hero-card-body {
+  animation: none;
+  transition-duration: 0.12s;
+}
+.hero-card[data-playing="false"] .hero-card-body { animation-play-state: paused; }
+.hero-card-face {
+  position: relative;
+  aspect-ratio: 1.586;
+  border-radius: 1.3rem;
+  border: 1px solid #e4dccd;
+  background: #f7f4ee;
+  color: #1f1d1a;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  /* everything inside scales with the card */
+  font-size: 3.6cqi;
+  box-shadow: 0 34px 60px -34px rgb(31 29 26 / 0.55);
+}
+.hero-card-panel {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 42%;
+  height: 100%;
+}
+.hero-card-content {
+  position: absolute;
+  inset: 8% 32% 8% 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+}
+.hero-card-layer { transform-style: preserve-3d; }
+.hero-card-l1 { transform: translateZ(26px); }
+.hero-card-l2 { transform: translateZ(42px); }
+.hero-card-l3 { transform: translateZ(58px); }
+@keyframes hero-card-sway {
+  0%, 100% { transform: rotateX(4deg) rotateY(-10deg); }
+  50% { transform: rotateX(-3deg) rotateY(10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-body { animation: none; transform: none; transition: none; }
+}

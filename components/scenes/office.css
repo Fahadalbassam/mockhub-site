@@ -1,0 +1,88 @@
+:root{--of-1f1d1a:#1F1D1A;--of-3a3631:#3A3631;--of-8c877d:#8C877D;--of-a29d93:#A29D93;--of-b8a684:#B8A684;--of-b8ac96:#B8AC96;--of-bfae8c:#BFAE8C;--of-c9b897:#C9B897;--of-cfc4b0:#CFC4B0;--of-d8c9ae:#D8C9AE;--of-d8cbb2:#D8CBB2;--of-d8cdb9:#D8CDB9;--of-dccfb6:#DCCFB6;--of-e4dccd:#E4DCCD;--of-e6dbc7:#E6DBC7;--of-e9e1d2:#E9E1D2;--of-efe7d9:#EFE7D9;--of-efe9de:#EFE9DE;--of-f5f2ec:#F5F2EC;--of-fbf9f5:#FBF9F5;--of-shell-floor:#E4DCCD;--of-shell-side-l:#CFC4B0;--of-shell-side-r:#D8CDB9;--of-shell-edge:#D8CDB9;--of-shell-wall-r:#FBF9F5;--of-shell-end:#E4DCCD;--of-shell-wall-l:#EFE9DE;--of-tick-a:#CFC4B0;--of-tick-b:#B8AC96;--of-tick:#1F1D1A;--of-4a463f:#4A463F;--of-7a756c:#7A756C;--of-a8966f:#A8966F;--of-skin:#C8A47E;--of-skin-dk:#B48F69;--of-hair:#2E2B27;--of-cloth:#FBF9F5;--of-cloth-sh:#E4DCCD;--of-screen:#4A463F;--of-coffee:#6B5A45;--of-frame:#D8CBB2;--of-skirt-l:#E4DCCD;--of-skirt-r:#E9E1D2;--of-rug:#DCCFB6;--of-rug-line:#EFE7D9;--of-recess:#A29D93;--of-leaf:#7D8A6A;--of-leaf-dk:#66735A;--of-leaf-lt:#97A283;--of-soil:#5A4F42;--of-lamp:#F5F2EC;--of-lamp-sh:#E4DCCD;--of-lamp-in:#E9E1D2;--of-scarf:#1F1D1A;--of-scarf-sh:#3A3631;--of-pot-t:#4A463F;--of-pot-l:#3A3631;--of-pot-r:#1F1D1A;--of-pole:#3A3631}
+/* Dark mode: only the room shell (floor, walls, slab) darkens; furniture and people keep their light colours. The wall tick turns sand so it stays readable. */
+.dark{--of-shell-floor:#2E2B27;--of-shell-side-l:#1F1D1A;--of-shell-side-r:#24211E;--of-shell-edge:#3A3631;--of-shell-wall-r:#2B2824;--of-shell-end:#34302B;--of-shell-wall-l:#26231F;--of-tick-a:#3A3631;--of-tick-b:#4A463F;--of-tick:#D8C9AE;--of-skirt-l:#1F1D1A;--of-skirt-r:#24211E;--of-rug:#3A3631;--of-rug-line:#4A463F;--of-frame:#C9B897;--of-scarf:#3A3631;--of-scarf-sh:#4A463F;--of-pot-t:#5A4F42;--of-pot-l:#A29D93;--of-pot-r:#8C877D;--of-pole:#A29D93}
+
+/* fills: the art uses short classes that map to the variables above (generated with the art) */
+.office .f0{fill:var(--of-1f1d1a)}
+.office .f1{fill:var(--of-3a3631)}
+.office .f2{fill:var(--of-4a463f)}
+.office .f3{fill:var(--of-7a756c)}
+.office .f4{fill:var(--of-8c877d)}
+.office .f5{fill:var(--of-a29d93)}
+.office .f6{fill:var(--of-a8966f)}
+.office .f7{fill:var(--of-b8a684)}
+.office .f8{fill:var(--of-b8ac96)}
+.office .f9{fill:var(--of-bfae8c)}
+.office .fa{fill:var(--of-c9b897)}
+.office .fb{fill:var(--of-cfc4b0)}
+.office .fc{fill:var(--of-cloth)}
+.office .fd{fill:var(--of-cloth-sh)}
+.office .fe{fill:var(--of-coffee)}
+.office .ff{fill:var(--of-d8c9ae)}
+.office .fg{fill:var(--of-d8cbb2)}
+.office .fh{fill:var(--of-d8cdb9)}
+.office .fi{fill:var(--of-dccfb6)}
+.office .fj{fill:var(--of-e4dccd)}
+.office .fk{fill:var(--of-e6dbc7)}
+.office .fl{fill:var(--of-e9e1d2)}
+.office .fm{fill:var(--of-efe7d9)}
+.office .fn{fill:var(--of-f5f2ec)}
+.office .fo{fill:var(--of-fbf9f5)}
+.office .fp{fill:var(--of-hair)}
+.office .fq{fill:var(--of-lamp)}
+.office .fr{fill:var(--of-lamp-in)}
+.office .fs{fill:var(--of-lamp-sh)}
+.office .ft{fill:var(--of-leaf)}
+.office .fu{fill:var(--of-leaf-dk)}
+.office .fv{fill:var(--of-leaf-lt)}
+.office .fw{fill:var(--of-pole)}
+.office .fx{fill:var(--of-pot-l)}
+.office .fy{fill:var(--of-pot-r)}
+.office .fz{fill:var(--of-pot-t)}
+.office .f10{fill:var(--of-recess)}
+.office .f11{fill:var(--of-rug)}
+.office .f12{fill:var(--of-scarf)}
+.office .f13{fill:var(--of-scarf-sh)}
+.office .f14{fill:var(--of-screen)}
+.office .f15{fill:var(--of-shell-edge)}
+.office .f16{fill:var(--of-shell-end)}
+.office .f17{fill:var(--of-shell-floor)}
+.office .f18{fill:var(--of-shell-side-l)}
+.office .f19{fill:var(--of-shell-side-r)}
+.office .f1a{fill:var(--of-shell-wall-l)}
+.office .f1b{fill:var(--of-shell-wall-r)}
+.office .f1c{fill:var(--of-skin)}
+.office .f1d{fill:var(--of-skin-dk)}
+.office .f1e{fill:var(--of-skirt-l)}
+.office .f1f{fill:var(--of-skirt-r)}
+.office .f1g{fill:var(--of-soil)}
+.office .f1h{fill:var(--of-tick)}
+.office .f1i{fill:var(--of-tick-a)}
+.office .f1j{fill:var(--of-tick-b)}
+/* end fills */
+.office .p{transform-box:view-box}
+.office .p.bob{animation:of-bob 3.2s ease-in-out infinite}
+.office .p.nod{animation:of-nod 4.6s ease-in-out infinite}
+.office .p.type{animation:of-type 1.4s ease-in-out infinite}
+.office .p.walk1{animation:of-walk1 11s ease-in-out infinite}
+.office .p.walk2{animation:of-walk2 13s ease-in-out infinite}
+.office .p.walk3{animation:of-walk3 9s ease-in-out infinite 2s}
+.office .pane{transform-box:fill-box;transform-origin:100% 50%;animation:of-pane 10s ease-in-out infinite}
+.office .curtain{transform-box:fill-box;transform-origin:0 0;animation:of-curtain 10s ease-in-out infinite}
+.office .newcomer{opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+.office[data-seated="true"] .newcomer{opacity:1}
+@keyframes of-bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+@keyframes of-nod{0%,60%,100%{transform:translate3d(0,0,0)}70%{transform:translate3d(-2px,1px,0)}80%{transform:translate3d(2px,-1px,0)}}
+@keyframes of-type{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2px,0)}}
+@keyframes of-walk1{0%,6%{transform:translate3d(0,0,0)}44%,56%{transform:translate3d(95px,55px,0)}94%,100%{transform:translate3d(0,0,0)}}
+@keyframes of-walk2{0%,8%{transform:translate3d(0,0,0)}42%,64%{transform:translate3d(-135px,-78px,0)}96%,100%{transform:translate3d(0,0,0)}}
+@keyframes of-walk3{0%,10%{transform:translate3d(0,0,0)}45%,60%{transform:translate3d(52px,-30px,0)}95%,100%{transform:translate3d(0,0,0)}}
+@keyframes of-pane{0%,18%,92%,100%{transform:scaleX(1)}34%,76%{transform:scaleX(.28)}}
+@keyframes of-curtain{0%,24%,90%,100%{transform:skewY(0) scaleX(1)}38%{transform:skewY(-4deg) scaleX(1.25)}50%{transform:skewY(2deg) scaleX(1.1)}62%{transform:skewY(-3deg) scaleX(1.3)}76%{transform:skewY(0) scaleX(1.05)}}
+.office[data-moment="true"] .p:not(.walk1):not(.walk2):not(.walk3){animation:of-hop .55s cubic-bezier(.22,1,.36,1) 3}
+.office[data-moment="true"] .newcomer{opacity:1;animation:of-arrive .7s cubic-bezier(.22,1,.36,1) both}
+.office[data-moment="true"] .tick-mark{animation:of-tick 1.1s ease-in-out 2}
+@keyframes of-hop{0%,100%{transform:translate3d(0,0,0)}40%{transform:translate3d(0,-7px,0)}}
+@keyframes of-arrive{0%{opacity:0;transform:translate3d(0,-18px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes of-tick{0%,100%{opacity:1}50%{opacity:.3}}
+.office[data-still="true"] .p,.office[data-still="true"] .pane,.office[data-still="true"] .curtain{animation:none}

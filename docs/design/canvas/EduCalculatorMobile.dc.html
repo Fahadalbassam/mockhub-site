@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حاسبة القيمة السوقية · الجوال</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.pg{position:relative;overflow:hidden;background:#F5F2EC;color:#1F1D1A;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.card{background:#FBF9F5;border:1px solid #DCD4C6;border-radius:24px}
+.muted{color:#4A463F}
+.soft{background:#ECE6DA}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap}
+.btn.ink{background:#1F1D1A;color:#F5F2EC}
+.btn.line{border:1px solid #CFC6B6;color:#1F1D1A}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid #DCD4C6;font-size:13px;white-space:nowrap}
+.chip.on{background:#1F1D1A;color:#F5F2EC;border-color:#1F1D1A}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#ECE6DA;font-size:12px;white-space:nowrap}
+.ok{color:#467352}.okbg{background:#E3EBDD;color:#3E6648}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+.eyebrow{font-size:13px;color:#4A463F}
+.row{display:flex;gap:12px;align-items:center}
+.col{display:flex;flex-direction:column}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg span{flex:1;min-width:0;height:48px;border-radius:14px;border:1px solid #DCD4C6;display:grid;place-items:center;font-size:15px;background:#FBF9F5}
+.seg span.on{background:#1F1D1A;color:#F5F2EC;border-color:#1F1D1A}
+@media (prefers-reduced-motion: reduce){.walk,.flip,.drift{animation:none!important}}
+</style>
+</helmet>
+<div dir="rtl" class="pg" style="width: 390px; height: 844px">
+<header style="height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between"><span class="row" style="gap:8px;font-size:17px;font-weight:600"><svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 94 H46 V66 H74 V38 H102" fill="none" stroke="#1F1D1A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>وظائف موك هب</span><span class="chip" style="height:36px">EN</span></header>
+<div style="position:sticky;top:0;background:#F5F2EC;padding:8px 16px 10px;z-index:2"><div style="background:#1F1D1A;color:#F5F2EC;border-radius:18px;padding:14px 16px" class="col"><div class="row" style="justify-content:space-between"><span style="font-size:12px;color:#C9C2B6">القيمة المقدّرة شهرياً</span><span class="tag" style="background:#F5F2EC;color:#1F1D1A">متوسط السوق</span></div><span class="num" style="font-size:30px;font-weight:600">13,800 ر.س</span><span class="num" style="font-size:12px;color:#D8C9AE">النطاق العادل: 12,400 – 15,200</span></div></div>
+<section class="col" style="gap:16px;padding:10px 16px 120px"><h1 style="font-size:26px">احسب قيمتك السوقية</h1><div class="col" style="gap:18px;flex:1;min-width:0">
+      <div class="col" style="gap:8px"><b style="font-size:15px">الدرجة العلمية</b><div class="seg"><span class="">دبلوم</span><span class="on">بكالوريوس</span><span class="">ماجستير</span><span class="">دكتوراه</span></div></div>
+      <div class="col" style="gap:10px"><div class="row" style="justify-content:space-between"><b style="font-size:15px">سنوات الخبرة</b><span class="num" style="font-weight:600">5</span></div><div style="position:relative;height:6px;border-radius:3px;background:#DCD4C6"><div style="position:absolute;inset-inline-start:0;width:34%;height:6px;border-radius:3px;background:#1F1D1A"></div><span style="position:absolute;inset-inline-start:calc(34% - 11px);top:-8px;width:22px;height:22px;border-radius:50%;background:#FBF9F5;border:2px solid #1F1D1A"></span></div></div>
+      <div class="col" style="gap:8px"><b style="font-size:15px">الشهادات المهنية</b><div class="seg"><span class="">بدون</span><span class="on">شهادة</span><span class="">شهادتان</span><span class="">ثلاث فأكثر</span></div></div>
+      <div class="col" style="gap:8px"><b style="font-size:15px">تصنيف الجامعة</b><div class="seg"><span class="">مرتفع</span><span class="on">متوسط</span><span class="">غير مصنّف</span></div></div>
+    </div><span class="eyebrow">تقدير مبدئي من أربعة عوامل؛ يدقّ أكثر في الحساب الكامل.</span><span class="btn ink">احسب قيمتك الكاملة ←</span></section>
+<nav style="position:absolute;bottom:0;inset-inline:0;height:78px;background:#FBF9F5;border-top:1px solid #DCD4C6;display:flex;align-items:center;justify-content:space-around;padding:0 6px 10px"><span class="col" style="align-items:center;gap:4px;font-size:11px;color:#4A463F"><span style="width:22px;height:22px;border-radius:7px;border:1.6px solid #8C877D"></span>الرئيسية</span><span class="col" style="align-items:center;gap:4px;font-size:11px;color:#4A463F"><span style="width:22px;height:22px;border-radius:7px;border:1.6px solid #8C877D"></span>الوظائف</span><span style="width:52px;height:52px;border-radius:50%;background:#1F1D1A;display:grid;place-items:center;margin-top:-18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F2EC" stroke-width="2"><path d="M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg></span><span class="col" style="align-items:center;gap:4px;font-size:11px;font-weight:600"><span style="width:22px;height:22px;border-radius:7px;border:1.6px solid #1F1D1A"></span>السوق</span><span class="col" style="align-items:center;gap:4px;font-size:11px;color:#4A463F"><span style="width:22px;height:22px;border-radius:7px;border:1.6px solid #8C877D"></span>المزيد</span></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

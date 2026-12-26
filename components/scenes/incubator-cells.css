@@ -1,0 +1,44 @@
+/* Incubator cells: faces follow the sign-in hexagon panel; flipped faces invert per theme. */
+:root {
+  --ic-face-l: var(--hp-a, #E4DCCD);
+  --ic-face-r: var(--hp-b, #DED5C4);
+  --ic-back-l: #1F1D1A;
+  --ic-back-r: #3A3631;
+  --ic-back-text: #F5F2EC;
+  --ic-back-label: #D8C9AE;
+  --ic-name: var(--hp-text, #1F1D1A);
+  --ic-label: var(--hp-label, #4A463F);
+}
+.dark {
+  --ic-back-l: #F5F2EC;
+  --ic-back-r: #E6DBC7;
+  --ic-back-text: #1F1D1A;
+  --ic-back-label: #4A463F;
+}
+.incubator-cells .fr,
+.incubator-cells .bk { transform-box: fill-box; transform-origin: 50% 50%; will-change: transform; }
+.incubator-cells .fr { animation: ic-front 13.2s cubic-bezier(.45,0,.25,1) infinite; }
+.incubator-cells .bk { transform: scaleX(0); animation: ic-back 13.2s cubic-bezier(.45,0,.25,1) infinite; }
+@keyframes ic-front { 0%, 2% { transform: scaleX(1); } 6%, 40% { transform: scaleX(0); } 44%, 100% { transform: scaleX(1); } }
+@keyframes ic-back { 0%, 6% { transform: scaleX(0); } 10%, 36% { transform: scaleX(1); } 40%, 100% { transform: scaleX(0); } }
+.incubator-cells[data-still="true"] .fr,.incubator-cells[data-still="true"] .bk{animation:none}
+
+/* Hero field: the footer's cell tones, fading toward the copy and downward together (strongest
+   toward the corner between them). The copy is on the right in Arabic and the left in English. */
+.ic-field { --ic-face-l: var(--hex-l); --ic-face-r: var(--hex-r); }
+.ic-field {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%);
+}
+@media (min-width: 64rem) {
+  .ic-field {
+    -webkit-mask-image: linear-gradient(to right, #000 52%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 52%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  [dir="ltr"] .ic-field {
+    -webkit-mask-image: linear-gradient(to left, #000 52%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 52%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 100%);
+  }
+}

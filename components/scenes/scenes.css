@@ -1,0 +1,49 @@
+/* Shared rules for every scene in components/scenes. Scene-specific keyframes
+   live in their own CSS file next to the component. */
+
+[data-scene] svg { display: block; width: 100%; height: 100%; }
+
+/* Paused while off screen. */
+[data-scene][data-playing="false"] *,
+[data-scene][data-playing="false"] *::before,
+[data-scene][data-playing="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Stopped under reduced motion: the scene is a still picture. */
+@media (prefers-reduced-motion: reduce) {
+  [data-scene] *,
+  [data-scene] *::before,
+  [data-scene] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Buttons inside art (clouds, plane, towers) show focus but no box. */
+[data-scene] .scene-btn { cursor: pointer; outline: none; }
+[data-scene] .scene-btn:focus-visible > * { outline: 2px solid var(--ring); outline-offset: 4px; }
+
+/* Shared scene colours; scene files may add more variables in the same way. */
+:root {
+  --sc-sky: #EFEAE1;
+  --sc-paper: #FBF9F5;
+  --sc-ink: #1F1D1A;
+  --sc-ink-2: #3A3631;
+  --sc-sand: #D8C9AE;
+  --sc-sand-2: #E3D6BE;
+  --sc-stone: #8C877D;
+  --sc-stone-2: #A29D93;
+  --sc-lit: #D8C9AE;
+}
+.dark {
+  --sc-sky: #1F1D1A;
+  --sc-paper: #2B2824;
+  --sc-ink: #F5F2EC;
+  --sc-ink-2: #C9C2B6;
+  --sc-sand: #A08D6C;
+  --sc-sand-2: #B9A584;
+  --sc-stone: #5E584F;
+  --sc-stone-2: #6E695F;
+  --sc-lit: #D8C9AE;
+}

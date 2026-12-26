@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>القائمة المنسدلة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.pg{position:relative;overflow:hidden;background:#F5F2EC;color:#1F1D1A;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.card{background:#FBF9F5;border:1px solid #DCD4C6;border-radius:24px}
+.muted{color:#4A463F}
+.soft{background:#ECE6DA}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap}
+.btn.ink{background:#1F1D1A;color:#F5F2EC}
+.btn.line{border:1px solid #CFC6B6;color:#1F1D1A}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid #DCD4C6;font-size:13px;white-space:nowrap}
+.chip.on{background:#1F1D1A;color:#F5F2EC;border-color:#1F1D1A}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#ECE6DA;font-size:12px;white-space:nowrap}
+.ok{color:#467352}.okbg{background:#E3EBDD;color:#3E6648}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+.eyebrow{font-size:13px;color:#4A463F}
+.row{display:flex;gap:12px;align-items:center}
+.col{display:flex;flex-direction:column}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg span{flex:1;min-width:0;height:48px;border-radius:14px;border:1px solid #DCD4C6;display:grid;place-items:center;font-size:15px;background:#FBF9F5}
+.seg span.on{background:#1F1D1A;color:#F5F2EC;border-color:#1F1D1A}
+@media (prefers-reduced-motion: reduce){.walk,.flip,.drift{animation:none!important}}
+</style>
+</helmet>
+<div dir="rtl" class="pg" style="width: 1440px; height: 640px">
+<div style="display:grid;grid-template-columns:1fr 1fr 390px;gap:32px;padding:40px;height:100%">
+ <div class="col" style="gap:10px"><b>فاتح</b><span class="eyebrow">القائمة تفتح تحت الحقل بنفس سطوح التصميم، لا قائمة المتصفح البيضاء.</span>
+  <div style="height:48px;border-radius:12px;border:2px solid #1F1D1A;background:#FBF9F5;padding:0 14px;display:flex;align-items:center;justify-content:space-between"><span>الرياض</span><span>⌄</span></div>
+  <div class="card col" style="padding:6px;border-radius:16px;box-shadow:0 12px 32px rgba(31,29,26,.10)"><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>كل المدن</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;background:#ECE6DA"><span>الرياض</span><span>✓</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>الشرقية</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>جدة</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>مكة المكرمة</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>المدينة المنورة</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>عن بُعد</span></div></div></div>
+ <div class="col" style="gap:10px;background:#1A1816;color:#F5F2EC;border-radius:24px;padding:20px"><b>داكن</b><span style="font-size:13px;color:#C9C2B6">نفس المكوّن بألوان الوضع الداكن.</span>
+  <div style="height:48px;border-radius:12px;border:2px solid #F5F2EC;background:#24211E;padding:0 14px;display:flex;align-items:center;justify-content:space-between"><span>الرياض</span><span>⌄</span></div>
+  <div class="col" style="padding:6px;border-radius:16px;background:#24211E;border:1px solid #3A3631"><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>كل المدن</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;background:#2E2B27"><span>الرياض</span><span>✓</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>الشرقية</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>جدة</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>مكة المكرمة</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>المدينة المنورة</span></div><div class="row" style="height:44px;padding:0 12px;border-radius:10px;justify-content:space-between;"><span>عن بُعد</span></div></div></div>
+ <div style="position:relative;border-radius:28px;border:1px solid #DCD4C6;overflow:hidden;background:#F5F2EC"><div style="position:absolute;inset:0;background:rgba(31,29,26,.28)"></div><div style="position:absolute;bottom:0;inset-inline:0;background:#FBF9F5;border-radius:24px 24px 0 0;padding-bottom:20px"><div style="width:40px;height:5px;border-radius:3px;background:#CFC6B6;margin:10px auto"></div><b style="display:block;padding:6px 16px 10px">المدينة</b><div class="row" style="height:52px;padding:0 16px;justify-content:space-between;border-top:1px solid #ECE6DA"><span>كل المدن</span></div><div class="row" style="height:52px;padding:0 16px;justify-content:space-between;border-top:1px solid #ECE6DA"><span>الرياض</span><span>✓</span></div><div class="row" style="height:52px;padding:0 16px;justify-content:space-between;border-top:1px solid #ECE6DA"><span>الشرقية</span></div><div class="row" style="height:52px;padding:0 16px;justify-content:space-between;border-top:1px solid #ECE6DA"><span>جدة</span></div><div class="row" style="height:52px;padding:0 16px;justify-content:space-between;border-top:1px solid #ECE6DA"><span>مكة المكرمة</span></div><div class="row" style="height:52px;padding:0 16px;justify-content:space-between;border-top:1px solid #ECE6DA"><span>المدينة المنورة</span></div><div class="row" style="height:52px;padding:0 16px;justify-content:space-between;border-top:1px solid #ECE6DA"><span>عن بُعد</span></div></div><span style="position:absolute;top:16px;inset-inline-start:16px;font-size:13px;color:#F5F2EC">على الجوال تفتح القائمة من الأسفل</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

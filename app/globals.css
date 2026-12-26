@@ -1,0 +1,414 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+@source "../hooks";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plex-arabic), var(--font-plex), system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-muted: var(--paper-muted);
+  --color-sand: var(--sand);
+  --color-sand-soft: var(--sand-soft);
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-tone-3: var(--tone-3);
+  --color-tone-4: var(--tone-4);
+  --font-heading: var(--font-plex-arabic), var(--font-plex), system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Native controls and scrollbars follow the theme class, not only the system. */
+  color-scheme: light;
+  /* Four neutral layers: ink, sand, stone, paper. Light paper is off-white. */
+  --paper: #FAFAF8;
+  --paper-raised: #FFFFFF;
+  --paper-muted: #F1F0EC;
+  --sand: #D8C9AE;
+  --sand-soft: #ECE6DB;
+  --stone: #8C877D;
+  --ink: #1F1D1A;
+  --ink-soft: #4A463F;
+  --tone-1: #F1F0EC; /* watermark, barely darker than paper */
+  --tone-2: #EEEDE8;
+  --tone-3: #EDECE7;
+  --tone-4: #F3F3F0;
+  --pattern: #EEEDE8;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--sand-soft);
+  --secondary-foreground: var(--ink);
+  --secondary-soft: color-mix(in oklab, var(--secondary) 60%, transparent);
+  --muted: var(--paper-muted);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--paper-muted);
+  --accent-foreground: var(--ink);
+  --destructive: #9A3B33;
+  --success: #3E6B4C;
+  --success-soft: #E6EEE3;
+  --destructive-soft: #F6E6E2;
+  --border: #E5E3DE;
+  --input: #D5D2CB;
+  --ring: #8C877D;
+  --chart-1: #1F1D1A;
+  --chart-2: #B39D78;
+  --chart-3: #8C877D;
+  --chart-4: #D8C9AE;
+  --chart-5: #4A463F;
+  --radius: 0.875rem;
+  --sidebar: #F5F5F2;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: #EAE8E3;
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-hover: var(--sidebar-accent);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #191816;
+  --paper-raised: #2A2825;
+  --paper-muted: #37342F;
+  --sand: #D8C9AE;
+  --sand-soft: #4A4235;
+  --stone: #A39D92;
+  --ink: #F5F2EC;
+  --ink-soft: #D6D0C5;
+  --tone-1: #201E1C;
+  --tone-2: #22201D;
+  --tone-3: #252320;
+  --tone-4: #1F1D1B;
+  --pattern: #24221F;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-muted);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #191816;
+  --secondary: #E6DFD3; /* off-white: the small things (icon tiles, tags, the selected item) */
+  --secondary-foreground: #1F1D1A;
+  --secondary-soft: #3A362F; /* selected tiles that hold several text tones */
+  --muted: var(--paper-muted);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--paper-muted);
+  --accent-foreground: var(--ink);
+  --destructive: #E09A8F;
+  --success: #93BD9F;
+  --success-soft: #26302A;
+  --destructive-soft: #3A2622;
+  --border: #46423C;
+  --input: #55504A;
+  --ring: #8C877D;
+  --chart-1: #F5F2EC;
+  --chart-2: #C7B28E;
+  --chart-3: #8C877D;
+  --chart-4: #5E584F;
+  --chart-5: #D8C9AE;
+  --sidebar: #22201E;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: #191816;
+  --sidebar-accent: #ECE7DE; /* the selected menu item, off-white */
+  --sidebar-accent-foreground: #1F1D1A;
+  --sidebar-hover: #312E2A; /* hover stays grey */
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    /* Nothing may widen the page sideways: on phones that zooms the whole page out.
+       clip (not hidden) keeps position: sticky working. */
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  html:lang(en) {
+    font-family: var(--font-plex), var(--font-plex-arabic), system-ui, sans-serif;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+  }
+  /* A grid item never grows past its column (a chart or a long word would
+     otherwise widen the page, and phones then zoom the whole page out). */
+  .grid > * {
+    min-width: 0;
+  }
+  /* Screen-reader-only text inside a sideways-scrolling row would otherwise be
+     positioned against the page and widen it. */
+  .overflow-x-auto {
+    position: relative;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* iOS never zooms an input at 16px or more. */
+  input, select, textarea {
+    font-size: max(16px, 1em);
+  }
+  @media (min-width: 768px) {
+    input, select, textarea {
+      font-size: inherit;
+    }
+  }
+  ::selection {
+    background: var(--sand);
+    color: #1F1D1A;
+  }
+  :lang(ar) {
+    letter-spacing: 0 !important;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility h-dvh-screen {
+  height: 100dvh;
+}
+/* A sideways strip (tabs, chips): scrolls on small screens, never shows a scrollbar or scrolls vertically. */
+@utility scroll-strip {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Same-page links (the hub's products and consulting) glide to their section. */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.drift {
+  animation: drift 40s linear infinite;
+}
+.drift[data-paused="true"] {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--drift-x, -120px), 0, 0); }
+}
+
+/* Incubator hexagon faces: right face is the layer colour, left one step lighter. */
+:root {
+  --hx-ink-l: #3A3631; --hx-ink-r: #1F1D1A;
+  --hx-sand-l: #E3D6BE; --hx-sand-r: #D0BE9F;
+  --hx-stone-l: #ABA59B; --hx-stone-r: #8C877D;
+  --fig-bg: #ECE6DA; --fig-bg-strong: #E6DBC7; --fig-line: #B5AC9E;
+}
+.dark {
+  --hx-ink-l: #F5F2EC; --hx-ink-r: #D9D3C8;
+  --hx-sand-l: #D8C9AE; --hx-sand-r: #B9A584;
+  --hx-stone-l: #8C877D; --hx-stone-r: #6E695F;
+  --fig-bg: #2E2B27; --fig-bg-strong: #3A352E; --fig-line: #5E584F;
+}
+
+/* One text effect on the hub hero: words settle in, one after another. */
+.settle > span {
+  display: inline-block;
+  animation: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes settle {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reveal {
+  animation: settle 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 40%;
+}
+.reveal-in {
+  animation: settle 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Seerah card */
+.card-3d { transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.card-3d[data-flipped="true"] { transform: rotateY(180deg); }
+.card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.card-back { transform: rotateY(180deg); }
+/* Plays twice per tap, only while the tap demo is on screen (components/seerah/tap-demo.tsx). */
+.nfc-ring { animation: nfc 1.6s ease-out 2 both; }
+[data-onscreen="false"] .nfc-ring { animation-play-state: paused; }
+.nfc-ring:nth-child(2) { animation-delay: 0.4s; }
+.nfc-ring:nth-child(3) { animation-delay: 0.8s; }
+@keyframes nfc {
+  from { transform: scale(0.6); opacity: 0.7; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-3d { transition: none; }
+  .nfc-ring { animation: none; opacity: 0.35; }
+}
+
+/* Hexagon panels follow the theme: never an ink panel in light mode. */
+:root { --hp-ink-line: #D8C9AE; --hp-bg: #ECE6DA; --hp-a: #E4DCCD; --hp-b: #B9B3A8; --hp-text: #1F1D1A; --hp-label: #4A463F; }
+.dark { --hp-ink-line: #4A463F; --hp-bg: #1F1D1A; --hp-a: #2B2824; --hp-b: #24221E; --hp-text: #F5F2EC; --hp-label: #D8C9AE; }
+
+.skyline-clouds { animation: clouds 40s ease-in-out infinite alternate; }
+@keyframes clouds { from { transform: translateX(0); } to { transform: translateX(-60px); } }
+@media (prefers-reduced-motion: reduce) { .skyline-clouds { animation: none; } }
+/* Sign-in hexagon panel: paper in light, ink in dark (docs/design/README.md). */
+.signin-panel { --signin-hex-l: #E4DCCD; --signin-hex-r: #DED5C4; }
+.dark .signin-panel { --signin-hex-l: #2B2824; --signin-hex-r: #24221E; }
+
+/* MockHub towers: light and dark versions, set only through variables. */
+:root {
+  --tw-sky: #EFEAE1; --tw-cloud: #FBF9F5; --tw-cloud-2: #F5F2EC; --tw-lit: #D8C9AE; --tw-sign: #FBF9F5; --tw-sign-ink: #1F1D1A;
+  --tw-ink-l: #3A3631; --tw-ink-r: #1F1D1A; --tw-ink-win: #4A463F;
+  --tw-sand-l: #E3D6BE; --tw-sand-r: #D8C9AE; --tw-sand-win: #EDE4D4;
+  --tw-stone-l: #A29D93; --tw-stone-r: #8C877D; --tw-stone-win: #B3AEA4;
+  /* The "hexDark" pattern: paper faces in light, ink faces in dark. */
+  --hexd-a: #E4DCCD; --hexd-b: #DED5C4;
+}
+.dark {
+  --tw-sky: #1F1D1A; --tw-cloud: #2B2824; --tw-cloud-2: #26231F; --tw-lit: #D8C9AE; --tw-sign: #F5F2EC; --tw-sign-ink: #1F1D1A;
+  --tw-ink-l: #4A463F; --tw-ink-r: #3A3631; --tw-ink-win: #5E584F;
+  --tw-sand-l: #B9A584; --tw-sand-r: #A08D6C; --tw-sand-win: #C7B597;
+  --tw-stone-l: #6E695F; --tw-stone-r: #5E584F; --tw-stone-win: #7D776C;
+  --hexd-a: #2B2824; --hexd-b: #24221E;
+}
+.skyline-clouds[data-paused="true"] { animation-play-state: paused; }
+/* Objects that are dark by nature in both themes: the Seerah card and the call screen. */
+:root, .dark { --seerah-card: #1F1D1A; --seerah-card-text: #F5F2EC; --call-bg: #1A1816; --call-text: #F5F2EC; }
+
+/* Theme-aware hexagon grid (Pattern "hexGrid"): faces barely darker than the surface. */
+:root { --hex-l: #E6DFD2; --hex-r: #E1D9CA; }
+/* The sky behind full-width scene heroes (same as the towers' and the city's), here so it paints before the scene loads. */
+:root { --hero-sky: #EFEAE1; }
+.dark { --hero-sky: #1F1D1A; }
+.dark { --hex-l: #2A2825; --hex-r: #22201E; }
+
+/* Zoom into home: the sign-in scene morphs into the dashboard banner. */
+::view-transition-group(welcome-scene) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(welcome-scene) { animation: none; }
+  ::view-transition-old(welcome-scene), ::view-transition-new(welcome-scene) { animation-duration: 0.2s; }
+}
+
+/* Done steps in the registration list. */
+:root { --step-done: #467352; }
+.dark { --step-done: #93BD9F; }
+/* Space for the welcome banner, reserved before paint (see WELCOME_SCRIPT). */
+div.welcome-slot { display: none; }
+html[data-welcome="1"] div.welcome-slot { display: block; height: 6rem; margin-bottom: 1.5rem; }
+
+/* Phones: no always-running loops (docs/design/README.md, "The scenes on mobile"). */
+@media (max-width: 639px) {
+  .drift, .skyline-clouds { animation: none; }
+}
+
+/* The search fields' clear (x) button: the site's ink in place of the browser's blue, on every search field. */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin-inline-start: 0.5rem;
+  cursor: pointer;
+  background-color: var(--muted-foreground);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The Jobs city hero on desktop (components/scenes/city-hero.tsx). The drawing is 1800 x 900 and covers its box,
+   so it scales by the larger of width / 1800 and height / 900; the university's roof stands 350 units up. */
+.city-hero {
+  --city-h: max(34rem, min(62.5vw, calc(100svh - 4rem)));
+  --city-roof: max(19.5vw, calc(var(--city-h) * 0.39));
+}

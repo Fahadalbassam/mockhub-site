@@ -1,0 +1,49 @@
+:root{--pl-1f1d1a:#1F1D1A;--pl-3a3631:#3A3631;--pl-4a463f:#4A463F;--pl-8c877d:#8C877D;--pl-a29d93:#A29D93;--pl-c9bea9:#C9BEA9;--pl-cfc4b0:#CFC4B0;--pl-d8c9ae:#D8C9AE;--pl-d8cdb9:#D8CDB9;--pl-e4dccd:#E4DCCD;--pl-ece6da:#ECE6DA;--pl-f5f2ec:#F5F2EC;--pl-fbf9f5:#FBF9F5;--pl-p-body:#ECE6DA;--pl-p-hi:#FBF9F5;--pl-p-lo:#D8CDB9;--pl-p-wing:#C9BEA9;--pl-p-nose-hi:#F5F2EC;--pl-p-nose:#E4DCCD;--pl-p-nose-lo:#CFC4B0;--pl-p-win:#3A3631;--pl-p-ink:#1F1D1A;--pl-p-stripe:#D8C9AE;--pl-p-eng-a:#8C877D;--pl-p-eng-b:#A29D93;--pl-p-eng-c:#4A463F;--pl-p-seam:#D8CDB9;--pl-p-seam-w:#B3A78F;--pl-p-door:#C9BEA9;--pl-p-wing-lo:#D8CDB9;--pl-p-wing-edge:#C9BEA9;--pl-p-wing-far:#B3A78F;--pl-bird:#6F6A61}
+/* Dark mode: the sky and clouds darken; the plane turns stone (lighter than the sky, so wings and tail read) with sand windows. */
+.dark{--pl-8c877d:#8C877D;--pl-fbf9f5:#2B2824;--pl-f5f2ec:#26231F;--pl-p-body:#615B52;--pl-p-hi:#77716B;--pl-p-lo:#4A463F;--pl-p-wing:#55504A;--pl-p-nose-hi:#77716B;--pl-p-nose:#615B52;--pl-p-nose-lo:#4A463F;--pl-p-win:#E4DCCD;--pl-p-ink:#E4DCCD;--pl-p-stripe:#C9B48E;--pl-p-eng-a:#8C877D;--pl-p-eng-b:#A29D93;--pl-p-eng-c:#2E2B27;--pl-p-seam:#4A463F;--pl-p-seam-w:#3A3631;--pl-p-door:#8C877D;--pl-p-wing-lo:#4A463F;--pl-p-wing-edge:#77716B;--pl-p-wing-far:#3A3631;--pl-bird:#A29D93}
+
+/* Rihlati hero: full-width sky, one screen high on desktop. */
+.sk { background: var(--hp-bg); }
+.sk-art { position: absolute; inset: 0; }
+.sk-art > svg, .sk-fly, .sk-bob { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The plane's own box: never cropped, so the tail always shows. Phones and tablets: the sky band sits
+   under the copy, so the plane fills the band. Desktop: the left half, clear of the copy. */
+.sk-bob > .sk-plane { position: absolute; left: 2%; right: 2%; top: 5%; bottom: 3%; width: auto; height: auto; }
+@media (min-width: 1024px) { .sk-bob > .sk-plane { left: 1%; right: auto; width: 55%; top: 20%; bottom: 0%; } }
+/* English mirrors the scene: the plane sits on the right and comes back from the right. */
+.sk-art { --dir: 1; }
+.sk-art[data-mirror="true"] { --dir: -1; }
+.sk-art[data-mirror="true"] > svg, .sk-art[data-mirror="true"] .sk-plane { transform: scaleX(-1); }
+@media (min-width: 1024px) { .sk-art[data-mirror="true"] .sk-bob > .sk-plane { left: auto; right: 1%; } }
+
+.sk-clouds { animation: sk-drift 40s ease-in-out infinite alternate; }
+@keyframes sk-drift { to { transform: translate3d(-60px, 0, 0); } }
+
+/* Birds: each flock glides slowly across its stretch of sky and back; wings beat out of step. */
+.sk-flock { animation: sk-glide 36s ease-in-out infinite alternate; }
+@keyframes sk-glide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(140px, -18px, 0); } }
+.sk-bird { transform-box: fill-box; transform-origin: center; animation: sk-flap 0.9s ease-in-out infinite alternate; }
+@keyframes sk-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.55); } }
+
+/* The plane layer takes no clicks except on the plane itself. */
+.sk-fly, .sk-bob, .sk-plane { pointer-events: none; }
+.sk-planebtn { pointer-events: auto; }
+.sk-fly, .sk-bob { will-change: transform; }
+.sk-bob { animation: sk-bob 6s ease-in-out infinite alternate; }
+@keyframes sk-bob { to { transform: translate3d(calc(0.6% * var(--dir)), -1%, 0); } }
+
+/* Out along its heading (up and away, past the top edge), switch sides only while fully off, then
+   glide in from the left with an ease-out. Percentages of the hero, so it clears any screen size. */
+.sk-fly[data-flying="true"] { animation: sk-fly 5.4s linear; }
+@keyframes sk-fly {
+  0% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  44% { transform: translate3d(calc(130% * var(--dir)), -105%, 0); animation-timing-function: step-end; }
+  44.5% { transform: translate3d(calc(-120% * var(--dir)), 6%, 0); animation-timing-function: cubic-bezier(0.15, 0.5, 0.3, 1); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.sk-rain { opacity: 0; pointer-events: none; }
+.sk-art[data-raining="true"] .sk-rain { animation: sk-rainshow 5s ease forwards; }
+.sk-art[data-raining="true"] .sk-drop { animation: sk-fall 0.6s cubic-bezier(0.45, 0, 0.55, 1) 8; }
+@keyframes sk-rainshow { 0% { opacity: 0; } 8%, 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sk-fall { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(0, 80px, 0); opacity: 0; } }

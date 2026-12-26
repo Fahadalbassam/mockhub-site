@@ -1,0 +1,33 @@
+/** Labels for public/scenes/gulf-map.svg, in its viewBox units (from the map generator). */
+export const GULF_VB = [28, 138, 923.1, 780] as const
+export type GulfLabel = { x: number; y: number; ar: string; en: string; a: "start" | "middle" | "end"; k: "country" | "sea" | "faint" | "major" | "sub" | "small"; rot?: number }
+export const GULF_LABELS: GulfLabel[] = [
+  {"x": 399.6, "y": 553.2, "ar": "المملكة العربية السعودية", "en": "Saudi Arabia", "a": "middle", "k": "country"},
+  {"x": 729.3, "y": 477.6, "ar": "الإمارات", "en": "UAE", "a": "middle", "k": "country"},
+  {"x": 809.2, "y": 578.4, "ar": "عُمان", "en": "Oman", "a": "middle", "k": "country"},
+  {"x": 156.5, "y": 513.6, "ar": "البحر الأحمر", "en": "Red Sea", "a": "middle", "k": "sea", "rot": -58},
+  {"x": 669.4, "y": 326.4, "ar": "الخليج العربي", "en": "Arabian Gulf", "a": "middle", "k": "sea", "rot": -28},
+  {"x": 872.5, "y": 708, "ar": "بحر العرب", "en": "Arabian Sea", "a": "middle", "k": "sea", "rot": 0},
+  {"x": 875.8, "y": 434.4, "ar": "خليج عُمان", "en": "Gulf of Oman", "a": "middle", "k": "sea", "rot": -20},
+  {"x": 406.3, "y": 207.6, "ar": "العراق والأردن", "en": "Iraq and Jordan", "a": "middle", "k": "faint"},
+  {"x": 772.6, "y": 261.6, "ar": "إيران", "en": "Iran", "a": "middle", "k": "faint"},
+  {"x": 489.6, "y": 783.6, "ar": "اليمن", "en": "Yemen", "a": "middle", "k": "faint"},
+  {"x": 464.2, "y": 436.4, "ar": "الرياض", "en": "Riyadh", "a": "start", "k": "major"},
+  {"x": 464.2, "y": 454.4, "ar": "جامعة الملك سعود", "en": "King Saud University", "a": "start", "k": "sub"},
+  {"x": 212.8, "y": 550.6, "ar": "جدة", "en": "Jeddah", "a": "start", "k": "major"},
+  {"x": 212.8, "y": 568.6, "ar": "جامعة الملك عبدالعزيز", "en": "King Abdulaziz University", "a": "start", "k": "sub"},
+  {"x": 578.8, "y": 366.5, "ar": "الدمام", "en": "Dammam", "a": "start", "k": "major"},
+  {"x": 575.8, "y": 440.3, "ar": "الأحساء", "en": "Al-Ahsa", "a": "middle", "k": "major"},
+  {"x": 575.8, "y": 458.3, "ar": "موك هب · رحلاتي", "en": "MockHub · Rihlati", "a": "middle", "k": "sub"},
+  {"x": 258.8, "y": 563.9, "ar": "مكة", "en": "Makkah", "a": "end", "k": "small"},
+  {"x": 252.5, "y": 443.1, "ar": "المدينة", "en": "Madinah", "a": "end", "k": "small"},
+  {"x": 196.2, "y": 365.7, "ar": "العلا", "en": "AlUla", "a": "end", "k": "small"},
+  {"x": 151.2, "y": 302.3, "ar": "تبوك", "en": "Tabuk", "a": "end", "k": "small"},
+  {"x": 348.7, "y": 668.1, "ar": "أبها", "en": "Abha", "a": "end", "k": "small"},
+  {"x": 530.2, "y": 266.7, "ar": "الكويت", "en": "Kuwait", "a": "end", "k": "small"},
+  {"x": 614.8, "y": 366.7, "ar": "المنامة", "en": "Manama", "a": "end", "k": "small"},
+  {"x": 648.4, "y": 403.6, "ar": "الدوحة", "en": "Doha", "a": "end", "k": "small"},
+  {"x": 737, "y": 457.8, "ar": "أبوظبي", "en": "Abu Dhabi", "a": "middle", "k": "small"},
+  {"x": 770.9, "y": 403.8, "ar": "دبي", "en": "Dubai", "a": "end", "k": "small"},
+  {"x": 860.5, "y": 474.8, "ar": "مسقط", "en": "Muscat", "a": "start", "k": "small"},
+]

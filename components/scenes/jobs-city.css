@@ -1,0 +1,99 @@
+/* The Jobs city (boards HubTowersUniversity, JobsHomeCity, EduUniversitiesBridge).
+   Timings come from the boards. Transform and opacity only; paused off screen and
+   still under reduced motion (scenes.css). */
+.jc { position: absolute; inset: 0; }
+.jc > svg { display: block; width: 100%; height: 100%; }
+/* Desktop: the city stands on the hero's bottom edge at its own height; the sky above it shows when the hero is taller. */
+@media (min-width: 1024px) {
+  .city-hero .jc { inset: auto 0 0; height: var(--city-h); }
+  .city-hero .jc > svg { overflow: visible; }
+}
+
+/* English mirrors the city (the heading moves to the left); words and marks read the right way round. */
+.jc[data-mirror="true"] > svg { transform: scaleX(-1); }
+.jc[data-mirror="true"] .sign { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }
+
+.jc .cloud { cursor: pointer; outline: none; }
+/* Product towers open their product. */
+.jc .tower[data-product] { cursor: pointer; }
+/* Small screens draw the clouds small: a wider invisible area around each keeps them easy to tap. */
+@media (max-width: 1023px) {
+  .jc .cloud > path { stroke: transparent; stroke-width: 70px; pointer-events: all; }
+}
+.jc .cloud:focus-visible > path { outline: 2px solid var(--ring); }
+.jc .cloud .rain { opacity: 0; pointer-events: none; }
+.jc .clouds { animation: jc-drift 40s ease-in-out infinite alternate; }
+@keyframes jc-drift { to { transform: translateX(-50px); } }
+
+/* Walkers: university → big bridge → Jobs; Jobs → footbridges → offices, each with its own offset. */
+.jc .uni { animation: jc-uni 22s linear infinite; }
+@keyframes jc-uni { 0% { transform: translateX(0); opacity: 0; } 4%, 94% { opacity: 1; } 100% { transform: translateX(-730px); opacity: 0; } }
+.jc .foot { animation: jc-foot 7s linear infinite; }
+@keyframes jc-foot { 0% { transform: translate(0, 0); opacity: 0; } 10%, 88% { opacity: 1; } 100% { transform: translate(var(--fx), var(--fy)); opacity: 0; } }
+.jc .walker .leg { transform-box: fill-box; transform-origin: 50% 0; }
+.jc .walker .l1 { animation: jc-step 0.7s ease-in-out infinite alternate; }
+.jc .walker .l2 { animation: jc-step 0.7s ease-in-out infinite alternate-reverse; }
+@keyframes jc-step { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.jc .flow { animation: jc-flow 3.2s linear infinite; }
+@keyframes jc-flow { to { stroke-dashoffset: -56; } }
+
+/* Rain (press any cloud, 5s): every cloud rains, the whole city zooms out to 80% from the
+   bottom centre and one umbrella opens over it. */
+.jc .city { transform-box: view-box; transform-origin: 720px 900px; }
+.jc .bigumb { transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(-40px) scale(0.2); opacity: 0; }
+.jc[data-raining="true"] .rain { animation: jc-rainshow 5s ease forwards; }
+.jc[data-raining="true"] .drop { animation: jc-fall 0.6s linear 8; }
+.jc[data-raining="true"] .city { animation: jc-zoomout 5s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
+.jc[data-raining="true"] .bigumb { animation: jc-openumb 5s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
+/* Splashes on the roofs and on the umbrella while it rains. */
+.jc .splashes { opacity: 0; pointer-events: none; }
+.jc .splash { transform-box: fill-box; transform-origin: 50% 100%; }
+.jc[data-raining="true"] .splashes { animation: jc-rainshow 5s ease forwards; }
+.jc[data-raining="true"] .splash { animation: jc-splash 0.6s ease-out 8; }
+@keyframes jc-splash { 0% { transform: scale(0.3); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes jc-rainshow { 0% { opacity: 0; } 8%, 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes jc-fall { from { transform: translateY(0); opacity: 1; } to { transform: translateY(80px); opacity: 0; } }
+@keyframes jc-zoomout { 0% { transform: scale(1); } 18%, 82% { transform: scale(0.8); } 100% { transform: scale(1); } }
+@keyframes jc-openumb { 0%, 8% { opacity: 0; transform: translateY(-40px) scale(0.2); } 24%, 80% { opacity: 1; transform: translateY(0) scale(1); } 96%, 100% { opacity: 0; transform: translateY(-40px) scale(0.2); } }
+
+/* The heading and buttons step aside while it rains. */
+@media (min-width: 1024px) {
+  [data-city-raining="true"] .jc-copy { opacity: 0; pointer-events: none; }
+  .jc-copy { transition: opacity 0.45s ease; }
+}
+
+/* Board colours (light). */
+:root {
+  --jc-0b0a09: #0B0A09; --jc-1f1d1a: #1F1D1A; --jc-2a3349: #2A3349; --jc-3a3631: #3A3631; --jc-3a4560: #3A4560; --jc-467352: #467352;
+  --jc-4a463f: #4A463F; --jc-5a554d: #5A554D; --jc-5b8a66: #5B8A66; --jc-5e5a52: #5E5A52; --jc-8c877d: #8C877D; --jc-933f38: #933F38;
+  --jc-a29d93: #A29D93; --jc-a8977a: #A8977A; --jc-b0524a: #B0524A; --jc-b3aea4: #B3AEA4; --jc-b8a684: #B8A684; --jc-bcac8e: #BCAC8E;
+  --jc-c2bdb3: #C2BDB3; --jc-c9b897: #C9B897; --jc-cfc0a3: #CFC0A3; --jc-d8c9ae: #D8C9AE; --jc-ddd3c1: #DDD3C1; --jc-e2dacb: #E2DACB;
+  --jc-e3d6be: #E3D6BE; --jc-e4dccd: #E4DCCD; --jc-e6dbc7: #E6DBC7; --jc-ece6da: #ECE6DA; --jc-ede4d4: #EDE4D4; --jc-efeae1: #EFEAE1;
+  --jc-f5f2ec: #F5F2EC; --jc-fbf9f5: #FBF9F5;
+  --jc-umb-1f1d1a: #1F1D1A; --jc-umb-3a3631: #3A3631;
+  /* Detail pass: lit edges, the Jobs mast, people's clothes, the umbrella's ribs, trim and grip. */
+  --jc-hi: #FBF9F5; --jc-mast: #3A3631;
+  --jc-p-thobe: #FBF9F5; --jc-p-thobe2: #E2DACB; --jc-p-abaya: #1F1D1A; --jc-p-abaya2: #4A463F;
+  --jc-umb-rib: #0B0A09; --jc-umb-trim: #8C877D; --jc-umb-grip: #4A463F; --jc-umb-0b0a09: #0B0A09; --jc-umb-8c877d: #8C877D;
+  /* Character pass: window glass (unlit on the dark towers and offices) and lit windows per facade family. */
+  --jc-8c7a5c: #8C7A5C;
+  --jc-win-k: #4A463F; --jc-win-k2: #5A554D; --jc-lit-k: #D8C9AE; --jc-lit-s: #F5F2EC; --jc-lit-g: #ECE6DA;
+  --jc-fin: #4A463F; --jc-fin2: #5A554D;
+}
+/* Dark, as the other scenes: the sky and pale towers go dark, windows glow sand, the glass walkways tint; the product towers keep their colours. */
+.dark {
+  --jc-efeae1: #1F1D1A;
+  --jc-fbf9f5: #2B2824;
+  --jc-f5f2ec: #3A3631;
+  --jc-e4dccd: #2B2824; --jc-ddd3c1: #26231F;
+  --jc-e2dacb: #4A463F;
+  --jc-4a463f: #B39D78; --jc-5a554d: #9C8A6A;
+  --jc-ede4d4: #F5EBD6; --jc-b3aea4: #E6DBC7; --jc-c2bdb3: #EDE4D4;
+  --jc-umb-1f1d1a: #D8C9AE; --jc-umb-3a3631: #B9A584;
+  --jc-hi: #F5EBD6; --jc-mast: #8C877D;
+  --jc-p-thobe: #EDE4D4; --jc-p-thobe2: #C9B897; --jc-p-abaya: #14120F; --jc-p-abaya2: #5E5A52;
+  --jc-umb-rib: #8C7A5C; --jc-umb-trim: #F5EBD6; --jc-umb-grip: #8C7A5C;
+  /* At night most offices are dim and the lit ones are warm sand. */
+  --jc-win-k: #6F6453; --jc-win-k2: #6A5F4F; --jc-lit-k: #EBD3A0; --jc-lit-s: #EED2A0; --jc-lit-g: #EBD3A0;
+  --jc-fin: #4A463F; --jc-fin2: #5A554D;
+}

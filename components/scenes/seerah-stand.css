@@ -1,0 +1,26 @@
+:root{--st-14120f:#14120F;--st-1f1d1a:#1F1D1A;--st-2e2b27:#2E2B27;--st-3a3631:#3A3631;--st-4a463f:#4A463F;--st-5b8a66:#5B8A66;--st-8c877d:#8C877D;--st-a29d93:#A29D93;--st-cfc4b0:#CFC4B0;--st-d8c9ae:#D8C9AE;--st-d8cdb9:#D8CDB9;--st-e4dccd:#E4DCCD;--st-e6dbc7:#E6DBC7;--st-f5f2ec:#F5F2EC;--st-card-top:#F5F2EC;--st-card-l:#D8CDB9;--st-card-r:#E4DCCD;--st-card-mark:#1F1D1A;--st-card-mark-2:#8C877D;--st-screen:#2E2B27;--st-glow:#D8C9AE;--st-glow-2:#E6DBC7;--st-tile:#DCD3C3;--st-shadow:#D6CCBA;--st-seam:#14120F;--st-bezel:#4A463F;--st-ripple:#D8C9AE;--st-chip:#C9B48E}
+/* Dark mode: the Stand inverts; the Seerah card stays white (it's a white card), and the screen keeps its glow. */
+.dark{--st-14120f:#EFEEEB;--st-1f1d1a:#EEEDEB;--st-2e2b27:#E1DFDC;--st-3a3631:#D7D4D1;--st-4a463f:#C9C6C1;--st-5b8a66:#93BD9F;--st-8c877d:#6E695F;--st-a29d93:#5E584F;--st-cfc4b0:#1F1D1A;--st-d8c9ae:#D8C9AE;--st-d8cdb9:#3A3631;--st-e4dccd:#2E2B27;--st-e6dbc7:#E6DBC7;--st-f5f2ec:#1F1B12;--st-card-top:#FBF9F5;--st-card-l:#D8CDB9;--st-card-r:#E4DCCD;--st-card-mark:#1F1D1A;--st-card-mark-2:#8C877D;--st-screen:#1A1816;--st-glow:#D8C9AE;--st-glow-2:#E6DBC7;--st-tile:#35322D;--st-shadow:#24211E;--st-seam:#B5B1AB;--st-bezel:#3A3631;--st-ripple:#D8C9AE;--st-chip:#C9B48E}
+
+.seerah-stand .card{will-change:transform;animation:st-tap 6s cubic-bezier(.45,0,.25,1) infinite}
+.seerah-stand .glow{will-change:opacity;animation:st-lit 6s cubic-bezier(.45,0,.25,1) infinite}
+.seerah-stand .card-name{opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+.seerah-stand[data-named="true"] .card-name{opacity:1}
+.seerah-stand[data-named="true"] .card-line{opacity:0}
+@keyframes st-tap{0%,12%{transform:translate3d(0,0,0)}38%{transform:translate3d(0,52px,0)}42%,66%{transform:translate3d(0,58px,0)}92%,100%{transform:translate3d(0,0,0)}}
+@keyframes st-lit{0%,36%{opacity:.25}48%,72%{opacity:1}90%,100%{opacity:.25}}
+.seerah-stand[data-still="true"] .card{animation:none;transform:translate3d(0,58px,0)}
+.seerah-stand[data-still="true"] .glow{animation:none;opacity:1}
+.seerah-stand[data-still="true"][data-tapping="true"] .card{animation:st-tap-once 2.6s cubic-bezier(.45,0,.25,1)}
+.seerah-stand[data-still="true"][data-tapping="true"] .glow{animation:st-lit-once 2.6s cubic-bezier(.45,0,.25,1)}
+@keyframes st-tap-once{0%{transform:translate3d(0,0,0)}60%{transform:translate3d(0,52px,0)}100%{transform:translate3d(0,58px,0)}}
+@keyframes st-lit-once{0%,55%{opacity:.25}100%{opacity:1}}
+
+/* NFC tap: three arcs widen and fade as the card lands. A still picture shows them at rest. */
+.seerah-stand .ripple{opacity:.3;transform-origin:0 0;will-change:transform,opacity;animation:st-ripple 6s cubic-bezier(.22,1,.36,1) infinite}
+.seerah-stand .ripple-2{animation-delay:.18s}
+.seerah-stand .ripple-3{animation-delay:.36s}
+@keyframes st-ripple{0%,36%{opacity:0;transform:scale(.8)}44%{opacity:.9;transform:scale(1)}72%,100%{opacity:0;transform:scale(1.45)}}
+.seerah-stand[data-still="true"] .ripple{animation:none}
+.seerah-stand[data-still="true"][data-tapping="true"] .ripple{animation:st-ripple-once 2.6s cubic-bezier(.22,1,.36,1)}
+@keyframes st-ripple-once{0%,50%{opacity:0;transform:scale(.7)}64%{opacity:.9;transform:scale(.85)}100%{opacity:.3;transform:scale(1)}}

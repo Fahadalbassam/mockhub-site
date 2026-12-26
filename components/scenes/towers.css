@@ -1,0 +1,74 @@
+/* MockHub towers (boards SignInB and HubTowers). Colours only through
+   variables, so light and dark both work; never Tailwind fill classes. */
+
+:root {
+  --tw2-sky: #EFEAE1;
+  --tw2-cloud: #FBF9F5;
+  --tw2-cloud-2: #F5F2EC;
+  --tw2-rain: #8C877D;
+  --tw2-pale-l: #E4DCCD; --tw2-pale-r: #DDD3C1;
+  --tw2-ink-l: #3A3631; --tw2-ink-r: #1F1D1A; --tw2-ink-win: #4A463F; --tw2-ink-lit: #D8C9AE; --tw2-ink-sign: #E6DBC7; --tw2-ink-ext: #0B0A09;
+  --tw2-sand-l: #E3D6BE; --tw2-sand-r: #D8C9AE; --tw2-sand-win: #EDE4D4; --tw2-sand-lit: #F5F2EC; --tw2-sand-sign: #1F1D1A; --tw2-sand-ext: #A8977A;
+  --tw2-stone-l: #A29D93; --tw2-stone-r: #8C877D; --tw2-stone-win: #B3AEA4; --tw2-stone-lit: #ECE6DA; --tw2-stone-sign: #1F1D1A; --tw2-stone-ext: #5E5A52;
+  --tw2-umb-a: #1F1D1A; --tw2-umb-b: #3A3631;
+  /* Added detail: window frames, sills, parapet lips, rooftop units, mast, pale floor lines, umbrella ribs. */
+  --tw2-ink-frame: #15130F; --tw2-ink-sill: #57524A; --tw2-ink-lip: #4A463F; --tw2-ink-roof-l: #2E2B27; --tw2-ink-roof-r: #1A1815;
+  --tw2-sand-frame: #C9B999; --tw2-sand-sill: #F5F2EC; --tw2-sand-lip: #EDE4D4; --tw2-sand-roof-l: #CDBD9F; --tw2-sand-roof-r: #BFAE8E;
+  --tw2-stone-frame: #7A756C; --tw2-stone-sill: #C4BFB5; --tw2-stone-lip: #B3AEA4; --tw2-stone-roof-l: #8C877D; --tw2-stone-roof-r: #77726A;
+  --tw2-mast: #3A3631;
+  --tw2-pale-line: #D5CAB6;
+  --tw2-umb-rib: #4A463F; --tw2-umb-seam: #5A554D; --tw2-umb-grip: #5A554D;
+}
+/* Dark mode (PLATFORM-LOGIC "The scenes in dark mode"): the towers keep their
+   colours, the sky turns dark, and the windows glow sand so the towers stay
+   readable. A faint edge line only where a dark tower meets the dark sky. */
+:root { --tw2-ink-edge: transparent; --tw2-sand-edge: transparent; --tw2-stone-edge: transparent; }
+.dark {
+  --tw2-sky: #1F1D1A;
+  --tw2-cloud: #2B2824;
+  --tw2-cloud-2: #26231F;
+  --tw2-rain: #8C877D;
+  --tw2-pale-l: #2B2824; --tw2-pale-r: #26231F;
+  --tw2-ink-win: #B39D78; --tw2-ink-lit: #F5E9CF; --tw2-ink-edge: rgba(216, 201, 174, 0.32);
+  --tw2-sand-win: #F5EBD6; --tw2-sand-lit: #FFF8EA;
+  --tw2-stone-win: #E6DBC7; --tw2-stone-lit: #F5EBD6;
+  --tw2-umb-a: #D8C9AE; --tw2-umb-b: #B9A584;
+  --tw2-ink-sill: #4E4943; --tw2-ink-lip: #57524A; --tw2-ink-roof-l: #4A463F; --tw2-ink-roof-r: #3A3631;
+  --tw2-mast: #8C877D;
+  --tw2-pale-line: #221F1C;
+  --tw2-umb-rib: #A08D6C; --tw2-umb-seam: #8F7D5E; --tw2-umb-grip: #8C7A5C;
+}
+
+.tw-clouds { animation: tw-drift 40s ease-in-out infinite alternate; }
+@keyframes tw-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50px, 0, 0); } }
+
+/* Tower lift: hover, keyboard focus, or chosen from the focus panel. */
+.tw-tower { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; outline: none; }
+.tw-tower:hover, .tw-tower:focus-visible, .tw-tower[data-focus="true"] { transform: translate3d(0, -24px, 0); }
+.tw-tower:focus-visible > .tw-face { stroke: var(--ring); stroke-width: 3; }
+
+/* Rain: one shared, eased 5s timeline for clouds, city and umbrella. */
+.tw-rain-group { opacity: 0; pointer-events: none; }
+.tw-city { transform-box: view-box; }
+.tw-umbrella { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; transform: translate3d(0, -40px, 0) scale(0.2); }
+[data-raining="true"] .tw-rain-group { animation: tw-rainshow 5s ease forwards; }
+[data-raining="true"] .tw-drop { animation: tw-fall 0.6s ease-in 8; }
+.tw-splashes { opacity: 0; pointer-events: none; }
+.tw-splash { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+[data-raining="true"] .tw-splashes { animation: tw-rainshow 5s ease forwards; }
+[data-raining="true"] .tw-splash { animation: tw-splash 0.6s ease-out 8; }
+[data-raining="true"] .tw-city { animation: tw-stepback 5s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
+[data-raining="true"] .tw-umbrella { animation: tw-openumb 5s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
+@keyframes tw-rainshow { 0% { opacity: 0; } 8%, 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tw-fall { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(-24px, 80px, 0); opacity: 0; } }
+@keyframes tw-splash { 0% { opacity: 0; transform: scale(0.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.1); } }
+@keyframes tw-stepback { 0% { transform: scale(1); } 18%, 82% { transform: scale(0.86); } 100% { transform: scale(1); } }
+@keyframes tw-openumb {
+  0%, 8% { opacity: 0; transform: translate3d(0, -40px, 0) scale(0.2); }
+  24%, 80% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  96%, 100% { opacity: 0; transform: translate3d(0, -40px, 0) scale(0.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-tower { transition: none; }
+}
